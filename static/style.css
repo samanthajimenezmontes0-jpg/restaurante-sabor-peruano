@@ -1,0 +1,963 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #fff5ee;
+}
+
+/* NAVBAR */
+
+nav{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    padding: 20px 40px;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+}
+
+/* Menú centrado */
+/* Menú */
+.nav-links{
+    display: flex;
+    align-items: center;
+    gap: 90px;
+
+    margin-left: 400px; /* mueve el menú a la derecha del logo */
+}
+.carrito{
+    position: relative;
+    text-decoration: none;
+}
+
+.icono-carrito{
+    width: 50px;
+    height: 50px;
+
+    background-color: darkred;
+    color: white;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 24px;
+
+    transition: 0.3s;
+}
+
+.icono-carrito:hover{
+    background-color: red;
+    transform: scale(1.05);
+}
+
+.carrito-badge{
+    position: absolute;
+
+    top: -2px;
+    right: -2px;
+
+    width: 18px;
+    height: 18px;
+
+    background-color: red;
+    color: white;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 10px;
+    font-weight: bold;
+
+    border: 2px solid white;
+}
+nav a{
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+nav a:hover{
+    color: #f5b335;
+}
+
+/* BANNER */
+
+.banner{
+    height: 100vh;
+
+    background:
+    linear-gradient(
+        to right,
+        rgba(60,0,0,0.90) 30%,
+        rgba(60,0,0,0.55) 55%,
+        rgba(0,0,0,0.15)
+    ),
+    url("/static/img/banner.png");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+
+    padding-left: 100px;
+}
+
+.banner-texto{
+    max-width: 650px;
+    color: white;
+}
+
+.banner-texto h2{
+    font-size: 55px;
+    font-style: italic;
+    color: #f5b335;
+    margin-bottom: 10px;
+}
+
+.banner-texto h1{
+    font-size: 90px;
+    line-height: 0.95;
+    margin: 0;
+    margin-bottom: 20px;
+}
+
+.banner-texto span{
+    color: #f5b335;
+}
+
+.banner-texto p{
+    font-size: 30px;
+    margin-bottom: 40px;
+}
+
+.btn-menu{
+    display: inline-block;
+
+    background-color: transparent;
+
+    border: 2px solid #f5b335;
+
+    color: white;
+
+    text-decoration: none;
+
+    padding: 15px 35px;
+
+    border-radius: 10px;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.btn-menu:hover{
+    background-color: #f5b335;
+    color: black;
+}
+
+/* BIENVENIDA */
+
+.bienvenida{
+    text-align: center;
+    margin-top: 60px;
+    margin-bottom: 60px;
+}
+
+.bienvenida h2{
+    font-size: 42px;
+    color: darkred;
+    margin-bottom: 15px;
+}
+
+.texto-bienvenida{
+    font-size: 20px;
+    color: #444;
+    margin-bottom: 35px;
+}
+
+/* HORARIO */
+
+.horario{
+    background-color: white;
+    width: 400px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+}
+
+.horario h3{
+    color: darkred;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.horario p{
+    font-size: 18px;
+    color: #333;
+}
+
+/* MENU */
+
+/* AJUSTE PARA ALINEAR EL TEXTO CON LAS TARJETAS */
+.titulo-menu {
+    text-align: left; /* Mantiene el texto alineado a la izquierda */
+    font-family: 'Montserrat', sans-serif; /* Aquí es donde se define la letra Sans-Serif */
+    font-weight: 700; /* Le da el grosor marcado de la maqueta */
+    font-size: 32px;
+    color: #660000;
+    margin-top: 40px;
+    margin-bottom: 8px;
+    padding-left: 0;
+    margin-left: 105px; /* Tu toque milimétrico perfecto */
+    box-sizing: border-box;
+}
+
+.subtitulo-menu {
+    text-align: left;
+    font-size: 16px;
+    color: #666666;
+    margin-top: 0;
+    margin-bottom: 30px;
+    padding-left: 0;
+    
+    /* Lo mismo para el subtítulo */
+    margin-left: 105px;
+    box-sizing: border-box;
+}
+/* CONTENEDOR DE PLATOS */
+
+.contenedor{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+/* TARJETAS */
+
+.plato{
+    background-color: white;
+    width: 300px;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.plato:hover{
+    transform: scale(1.05);
+}
+
+/* IMAGENES */
+
+img{
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* BOTONES */
+
+button{
+    background-color: darkred;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    background-color: red;
+    transform: scale(1.05);
+}
+
+/* FORMULARIO */
+
+.formulario{
+    background-color: white;
+    padding: 35px;
+    border-radius: 20px;
+    width: 320px;
+    margin: 60px auto;
+    box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+input{
+    display: block;
+    margin: 15px auto;
+    padding: 12px;
+    width: 250px;
+    border-radius: 8px;
+    border: 1px solid gray;
+}
+
+/* LOGIN NUEVO */
+
+.login-container{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card{
+    background: white;
+    width: 380px;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+}
+
+.login-icon{
+    width: 80px;
+    height: 80px;
+    background: darkred;
+    color: white;
+    border-radius: 50%;
+    margin: auto;
+    margin-bottom: 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 35px;
+}
+
+.login-card h1{
+    color: darkred;
+    margin-bottom: 10px;
+}
+
+.login-subtitulo{
+    color: gray;
+    margin-bottom: 25px;
+}
+
+.login-card input{
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+.btn-login{
+    width: 100%;
+    background: darkred;
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn-login:hover{
+    background: red;
+}
+
+.registro{
+    margin-top: 20px;
+    color: #666;
+}
+
+.registro a{
+    color: darkred;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* PAGINAS */
+
+.pagina{
+    text-align: center;
+    margin-top: 100px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background-color: #111;
+    color: white;
+    margin-top: 60px;
+    padding: 50px 80px 20px;
+}
+
+.footer-contenedor{
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.footer-col{
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-col h3{
+    color: #f5b335;
+    margin-bottom: 15px;
+}
+
+.footer-col p{
+    color: #ccc;
+    line-height: 1.8;
+}
+
+.footer-col a{
+    display: block;
+    color: #ccc;
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+.footer-col a:hover{
+    color: #f5b335;
+}
+
+footer hr{
+    margin: 30px 0 15px;
+    border: 1px solid #333;
+}
+
+.copyright{
+    text-align: center;
+    color: #aaa;
+    font-size: 14px;
+}
+/* CONTENEDOR GENERAL DE LOS BLOQUES */
+/* CONTENEDOR GENERAL DE LOS BLOQUES */
+.info-blocks {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    
+    /* CAMBIO AQUÍ: Cambiamos de -40px a -15px para que bajen las tarjetas */
+    margin: 30px auto 40px auto; 
+    
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+    box-sizing: border-box;
+}
+
+/* CADA TARJETA INDIVIDUAL */
+.block {
+    background: #ffffff;
+    flex: 1; /* Hace que las 3 tarjetas tengan exactamente el mismo ancho */
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05); /* Sombra suave idéntica a la imagen */
+    border: 1px solid #f0e6df; /* Borde sutil color crema oscuro */
+}
+
+/* CÍRCULO PARA EL ÍCONO */
+.icon-circle {
+    background-color: #660000; /* El tono guinda/vinotinto de la marca */
+    color: #ffffff;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    flex-shrink: 0; /* Evita que el círculo se deforme si el texto es largo */
+}
+
+/* TEXTOS DENTRO DE LA TARJETA */
+.block-text h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #1a0b07;
+    font-weight: bold;
+}
+
+.block-text p {
+    margin: 4px 0 0 0;
+    font-size: 14px;
+    color: #666666;
+}
+
+/* El texto de la última línea (en negrita más oscura) */
+.block-text .sub {
+    font-weight: 600;
+    color: #222222;
+}
+.contador{
+    margin-left: 5px;
+    font-size: 16px;
+    font-weight: bold;
+}
+.pagina h1{
+    color: darkred;
+    font-size: 45px;
+    margin-bottom: 30px;
+}
+
+.login h2{
+    color: darkred;
+    margin-bottom: 20px;
+}
+
+.login button{
+    width: 100%;
+    margin-top: 10px;
+}
+/* CONTENEDOR PRINCIPAL DEL LOGO */
+.logo-container{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* EL ÍCONO CIRCULAR DORADO */
+.logo-icon {
+    background-color: transparent;
+    border: 2px solid #f5b335; /* El color dorado de la maqueta */
+    color: #f5b335;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%; /* Lo hace un círculo perfecto */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px; /* Tamaño del ícono de cubiertos */
+}
+
+/* BLOQUE DE TEXTO EN DOS LÍNEAS */
+.logo-text {
+    display: flex;
+    flex-direction: column; /* Hace que una palabra quede encima de la otra */
+    justify-content: center;
+}
+
+/* Primera línea: SABOR PERUANO */
+.brand-name {
+    font-family: 'Montserrat', sans-serif;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700; /* Letra gruesa y marcada */
+    letter-spacing: 1px; /* Ligera separación entre letras */
+    line-height: 1.1;
+}
+
+/* Segunda línea: RESTAURANTE */
+.brand-sub {
+    font-family: 'Montserrat', sans-serif;
+    color: #f5b335; /* Color dorado */
+    font-size: 11px;
+    font-weight: 600; /* Un poco más fina que la de arriba */
+    letter-spacing: 2px; /* Más espacio entre letras como en la imagen */
+    margin-top: 2px;
+}
+/* ================= CARRITO ================= */
+
+.carrito-contenedor{
+    max-width: 1000px;
+    margin: 130px auto 50px auto;
+    padding: 20px;
+}
+
+.carrito-titulo{
+    text-align: center;
+    color: darkred;
+    font-size: 40px;
+    margin-bottom: 30px;
+}
+
+.item-carrito{
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+
+    border-radius: 15px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 0 15px rgba(0,0,0,0.15);
+}
+
+.item-info h2{
+    color: darkred;
+    margin-bottom: 5px;
+}
+
+.item-info p{
+    color: #555;
+}
+
+.cantidad-box{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-cantidad{
+    background: darkred;
+    color: white;
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.btn-cantidad:hover{
+    background: red;
+}
+
+.numero-cantidad{
+    font-size: 22px;
+    font-weight: bold;
+    min-width: 30px;
+    text-align: center;
+}
+
+.resumen{
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 0 15px rgba(0,0,0,0.15);
+
+    text-align: center;
+
+    margin-top: 30px;
+}
+
+.resumen h2{
+    color: darkred;
+    margin-bottom: 20px;
+}
+
+.total{
+    font-size: 32px;
+    color: darkred;
+    font-weight: bold;
+}
+
+.botones-carrito{
+    margin-top: 20px;
+
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+
+    flex-wrap: wrap;
+}
+
+.btn-vaciar{
+    background: #444;
+}
+
+.btn-vaciar:hover{
+    background: black;
+}
+
+.carrito-vacio{
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.15);
+}
+.btn-eliminar{
+    background-color: #dc3545;
+    color: white;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+.btn-eliminar:hover{
+    background-color: #b02a37;
+    transform: scale(1.1);
+}
+
+.btn-eliminar i{
+    font-size: 16px;
+}
+.btn-confirmar{
+    background-color: #198754;
+}
+
+.btn-confirmar:hover{
+    background-color: #157347;
+}
+
+.botones-carrito{
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.acerca-contenedor{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px;
+}
+
+/* IMAGEN RECTANGULAR */
+.acerca-img img{
+    width: 450px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+/* TEXTO */
+.acerca-texto{
+    flex: 1;
+}
+
+.acerca-texto h2{
+    color: darkred;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.acerca-texto p{
+    font-size: 18px;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+.acerca-header{
+    text-align: center;
+    margin-top: 100px;
+    margin-bottom: 40px;
+}
+
+.acerca-subtitulo{
+    color: #b30000;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+.acerca-titulo{
+    font-size: 50px;
+    color: #222;
+    margin-top: 20px;
+}
+.dashboard{
+    margin-top: 120px;
+    text-align: center;
+}
+
+.dashboard h1{
+    color: darkred;
+    font-size: 40px;
+}
+
+.cards{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.card{
+    background: white;
+    width: 250px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.15);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover{
+    transform: scale(1.05);
+}
+
+.card i{
+    font-size: 40px;
+    color: darkred;
+    margin-bottom: 10px;
+}
+
+.card h2{
+    margin: 10px 0;
+}
+
+.card p{
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+}
+.btn-confirmar{
+    background-color: #198754;
+    color: white;
+
+    padding: 12px 25px;
+    border-radius: 10px;
+
+    text-decoration: none;
+    font-weight: bold;
+
+    display: inline-block;
+
+    transition: 0.3s;
+}
+
+.btn-confirmar:hover{
+    background-color: #157347;
+    color: white;
+    transform: scale(1.05);
+}
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px){
+
+    nav{
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .nav-links{
+        margin-left: 0;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .banner{
+        padding-left: 20px;
+        padding-right: 20px;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .banner-texto h1{
+        font-size: 45px;
+    }
+
+    .banner-texto h2{
+        font-size: 30px;
+    }
+
+    .banner-texto p{
+        font-size: 18px;
+    }
+
+    .info-blocks{
+        flex-direction: column;
+    }
+
+    .acerca-contenedor{
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .acerca-img img{
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+    }
+
+    .contenedor{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .plato{
+        width: 90%;
+    }
+
+    .titulo-menu,
+    .subtitulo-menu{
+        margin-left: 20px;
+    }
+
+    .item-carrito{
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .botones-carrito{
+        flex-direction: column;
+    }
+
+    .footer-contenedor{
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cards{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card{
+        width: 90%;
+    }
+
+    .login-card{
+        width: 90%;
+    }
+
+    .confirmar-card{
+        padding: 25px;
+    }
+}

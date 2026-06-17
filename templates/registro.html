@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | Restaurante Sabor Peruano</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+
+            <div class="logo-text">
+                <span class="brand-name">SABOR PERUANO</span>
+                <span class="brand-sub">RESTAURANTE</span>
+            </div>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">INICIO</a>
+            <a href="/menu">NUESTRA CARTA</a>
+            <a href="/acerca">ACERCA DE</a>
+            <a href="/login">INICIAR SESIÓN</a>
+
+            <a href="/carrito" class="carrito">
+                <span class="icono-carrito">🛒</span>
+
+                {% if cantidad > 0 %}
+                <span class="carrito-badge">
+                    {{ cantidad }}
+                </span>
+                {% endif %}
+            </a>
+
+        </div>
+    </nav>
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <div class="login-icon">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+
+            <h1>Crear Cuenta</h1>
+
+            <p class="login-subtitulo">
+                Regístrate para realizar tus pedidos
+            </p>
+
+            <form action="/registro" method="POST">
+
+                <input type="text" name="nombre" placeholder="Nombre completo" required>
+
+                <input type="email" name="correo" placeholder="Correo electrónico" required>
+                 <input type="text" name="telefono" placeholder="Telefono" required>
+
+                <input type="password" name="password" placeholder="Contraseña" required>
+
+                <button type="submit" class="btn-login">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Registrarme
+                </button>
+
+            </form>
+
+            <p class="registro">
+                ¿Ya tienes cuenta?
+                <a href="/login">Inicia sesión</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

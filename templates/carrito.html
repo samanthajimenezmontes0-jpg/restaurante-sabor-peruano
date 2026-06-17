@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+
+            <div class="logo-text">
+                <span class="brand-name">SABOR PERUANO</span>
+                <span class="brand-sub">RESTAURANTE</span>
+            </div>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">INICIO</a>
+            <a href="/menu">NUESTRA CARTA</a>
+            <a href="#acerca">ACERCA DE</a>
+            <a href="/login">INICIAR SESIÓN</a>
+
+            <a href="/carrito" class="carrito">
+                <span class="icono-carrito">🛒</span>
+
+                {% if cantidad > 0 %}
+                <span class="carrito-badge">
+                    {{ cantidad }}
+                </span>
+                {% endif %}
+            </a>
+
+        </div>
+    </nav>
+
+    <div class="carrito-contenedor">
+
+        <h1 class="carrito-titulo">🛒 Mi Carrito</h1>
+
+        {% if carrito %}
+
+        {% for p in carrito %}
+
+        <div class="item-carrito">
+
+            <div class="item-info">
+                <h2>{{ p.nombre }}</h2>
+                <p>Precio: S/{{ p.precio }}</p>
+                <p>Subtotal: S/{{ p.precio * p.cantidad }}</p>
+            </div>
+
+            <div class="cantidad-box">
+
+                <a href="/restar/{{ p.id }}" class="btn-cantidad">
+                    -
+                </a>
+
+                <span class="numero-cantidad">
+                    {{ p.cantidad }}
+                </span>
+
+                <a href="/sumar/{{ p.id }}" class="btn-cantidad">
+                    +
+                </a>
+
+                <a href="/eliminar/{{ p.id }}" class="btn-eliminar">
+                    <i class="fa-regular fa-trash-can"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+        <div class="resumen">
+
+            <h2>Total del Pedido</h2>
+
+            <div class="total">
+                S/{{ total }}
+            </div>
+
+            <div class="botones-carrito">
+
+                <a href="/menu">
+                    <button>Seguir Comprando</button>
+                </a>
+
+                <a href="/vaciar">
+                    <button class="btn-vaciar">
+                        Vaciar Carrito
+                    </button>
+                </a>
+                <a href="/confirmar_pedido" class="btn-confirmar">
+                    Confirmar Pedido
+                </a>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="carrito-vacio">
+
+            <h2>No hay productos en el carrito</h2>
+
+            <p>Agrega algunos platos deliciosos.</p>
+
+            <a href="/menu">
+                <button>Ver Menú</button>
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+    <footer>
+
+        <div class="footer-contenedor">
+
+            <div class="footer-col">
+                <h3>Sabor Peruano</h3>
+                <p>
+                    Tradición peruana en cada plato.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Enlaces</h3>
+
+                <a href="/">Inicio</a>
+                <a href="/menu">Menú</a>
+                <a href="/promociones">Promociones</a>
+                <a href="/login">Iniciar Sesión</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contacto</h3>
+
+                <p>📍 Lima, Perú</p>
+                <p>📞 999 999 999</p>
+                <p>✉️ restaurante@gmail.com</p>
+                <p>🕒 9:00 am - 10:00 pm</p>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <p class="copyright">
+            © 2026 Restaurante Sabor Peruano - Todos los derechos reservados
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

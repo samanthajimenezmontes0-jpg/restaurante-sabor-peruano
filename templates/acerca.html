@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acerca de Nosotros</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- FONT AWESOME (OBLIGATORIO) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAV (el mismo de tu proyecto) -->
+    <nav>
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+
+            <div class="logo-text">
+                <span class="brand-name">SABOR PERUANO</span>
+                <span class="brand-sub">RESTAURANTE</span>
+            </div>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">INICIO</a>
+            <a href="/menu">NUESTRA CARTA</a>
+            <a href="/acerca">ACERCA DE</a>
+            <a href="/login">INICIAR SESIÓN</a>
+
+            <a href="/carrito" class="carrito">
+                <span class="icono-carrito">🛒</span>
+
+                {% if cantidad > 0 %}
+                <span class="carrito-badge">{{ cantidad }}</span>
+                {% endif %}
+            </a>
+
+        </div>
+
+    </nav>
+
+    <section id="acerca" class="acerca">
+
+        <div class="acerca-header">
+
+            <span class="acerca-subtitulo">ACERCA DE NOSOTROS</span>
+
+            <h1 class="acerca-titulo">Nuestra Historia</h1>
+
+        </div>
+
+        <div class="acerca-contenedor">
+
+            <!-- IMAGEN -->
+            <div class="acerca-img">
+                <img src="{{ url_for('static', filename='img/cocina.jpg') }}" alt="Chef cocinando">
+            </div>
+
+            <!-- TEXTO -->
+            <div class="acerca-texto">
+
+                <h2>Tradición Peruana</h2>
+
+                <p>
+                    En Sabor Peruano ofrecemos los mejores platos tradicionales,
+                    preparados con ingredientes frescos y recetas auténticas.
+                </p>
+
+                <p>
+                    Nuestro equipo de chefs cuenta con experiencia en la cocina
+                    peruana para brindarte sabores únicos e inolvidables.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+    <footer>
+
+        <div class="footer-contenedor">
+
+            <div class="footer-col">
+                <h3>Sabor Peruano</h3>
+                <p>
+                    Tradición peruana en cada plato.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Enlaces</h3>
+
+                <a href="/">Inicio</a>
+                <a href="/menu">Menú</a>
+                <a href="/promociones">Promociones</a>
+                <a href="/login">Iniciar Sesión</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contacto</h3>
+
+                <p>📍 Lima, Perú</p>
+                <p>📞 999 999 999</p>
+                <p>✉️ restaurante@gmail.com</p>
+                <p>🕒 9:00 am - 10:00 pm</p>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <p class="copyright">
+            © 2026 Restaurante Sabor Peruano - Todos los derechos reservados
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
